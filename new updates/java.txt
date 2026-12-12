@@ -1,0 +1,194 @@
+1) static and non static context
+2) static block, method, variables, static members
+3) non static members
+4) static and non static blocks
+5) Java variable type casting
+6) Wrapper classes
+7) Boxing/auto boxing and unboxing
+8) shortcircuit and bitwise operators
+9) access modifiers
+10) static imports
+11) inheritance and constructor chaining
+12) inheritance after java 8
+13) abstract class
+14) final class vs variable
+14) Interface vs abstract class
+15) final vs abstract
+16) polymorphism, compile and runtime
+17) auto promotions and object type
+18) overriding and static method
+19) variables and overriding
+20) overloading and overriding main methods
+21) encapsulation
+22) exception class hirerachy
+23) exception handling
+24) multiple catch block
+25) finally
+26) checked
+27) throws 
+28) throw
+29) creating custom exception
+30) assertions
+31) Hireracy, checked vs unchecked vs custom exception
+32) single threaded vs multi threading
+33) sleep
+34) join
+35) calculating thread time
+36) thread identity, thread priority
+37) imprelening runnable interface
+38) yield method
+39) interrupt method
+40) synchronoziation
+41) object level and class level lock
+42) synchronoziation block
+43) innerthread communication
+44) thread group
+45) deamon thread
+46) thread lock
+47) disadvantage of traditional thread creation
+48) executor framework
+49) checkprocessor task
+50) creating pool of threads
+51) callable and feature
+52) implement callable
+53) use feature and read result
+54) garbage collection basic
+55) pushing the jvm memory limits
+56) Inner class
+57) static inner class and non static inner class with static and non static variable
+58) local inner class
+59) ananomous inner class
+60) anonymous connection class
+61) anonymous runnable class
+62) ways of creating string
+63) string pooling
+64) string comparision
+65) object comparision
+66) string reverse
+67) IO stream
+68) fileInputstream -- read a file
+69) fileoutputstream -- copy a file
+70) string tokenizor
+71) try with resources
+72) serialization and deserialization
+73) hasNext method
+74) arrays with its new features
+75) toString
+76) overriding the tostring
+77) override the hashcode
+78) equal and hashcode contrast
+79) object class and its methods
+80) list, linked list. set
+81) Random, hashset
+82) java 11 collection updates
+83) treeset of string buffer
+84) listiterator
+85) comparator vs comparable 
+86) create a object comparator
+87) weakhashmap
+88) queue
+89) priority queue
+90) navigable set
+91) collections sort, using custom comparator
+92) binary search, reversing the list, arrays sort using custom comparator
+93) merge arrays
+94) generics
+95) create own generic class
+96) using generic method parameters and wild cards
+97) wildcard and super
+98) wildcard and extend
+99) method level generic parameter
+100) type erasure
+101) Concurrent collections: problem with traditional list
+102) copyOnWriteArrayList
+103) multiple threads
+104) copyOnWriteArraySet
+105) COncurrentHashMap
+106) BlockingQUeue
+107) Producer Consumer pattern
+108) Enum
+109) values and ordinal methods
+110) Java 8 Features - introduction
+111) lamda
+112) functional interface and its creation
+113) lamda using runnable interface
+114) lamda using anonymous class
+115) default method in interface
+116) diamond method and default methods
+117) predicates
+118) predicates handling, predicate join
+119) Functions
+120) method reference, instance variable and constructor
+121) streams, stream methods
+122) Create optional
+123) Optional get(), filter() and orElse(), ifPresent
+124) Jvm architecture
+125) virtual machine
+126) components of jvm
+127) how class loaders work
+128) dynamic class loading
+129) display the class loader
+130) class loading sub system
+131) linking class loader and initialization
+132) stack area, heap area, pc registers area, native method stack area
+133) internationalization
+134) numberformat
+135) dateformat
+136) dateformattime
+137) simpledateformat
+138) stringtodate
+139) Annotations: @Deprecated, @Override, @SuppressWarnings
+140) @SupressWarnings and Generic Types
+141) create user defined annotations
+142) Key Reflection API classes
+143) Load the class, list the constructors fields and methods
+144) modifying private fields
+145) accessing fields on annotation
+146) different ways of creating object
+147) Regular expression
+148) Validate using email, string text files and split methods
+149) DateTime API
+150) serialVersionUID
+151) java 9 features: private methods in interface, static private methods, improve try-with-resources, immutable collections
+151) @SafeVarargs enhancements
+152) new methods in stream api (java 11)
+153) Jshell
+154) use one module inside another
+155) transitive dependencies
+156) static and cyclic dependencies
+157) qualified exports
+158) aggregator and package resolution
+159) modules
+160) restric modules
+170) aggregate modules
+171) java 10: using var to declare varaibles
+172) java 10: collection API updates
+173) java 11: string API updates, files API updates, isEmpty on Optional, Removals
+174) Java 12: String API udates, COmpactNumberInstance, Unicode CHars, COllection API updates
+175) HTTP CLient API: use hppt post
+176) HTTP POst, HTTP Headers, Use Async Request
+177) Java 13,14) String Content block, switch expression, switch lamda
+178) instanceof pattern matching
+178) helpful nullpointerexceptions
+179) Record Introduciton
+180) Java 15 features: Sealed class, sealed interface, enhancement to record preview
+181) Record enhanced and Finalized
+182) Sealed class
+183) default methods and Proxies
+184) Random Generator
+185) Switch patterns
+186) Null support switch
+187) Deserializing filters
+188) configure global filter
+189) configure custom filter
+190) java 18: switch dominance checking
+191) UTF-8 by default
+192) java -19 to 21  features
+193) virtual threads, creating virtual threads
+194) executors 
+195) sequenced collections
+196) sequenced list and set
+197) record patterns
+198) nested record patterns
+
+

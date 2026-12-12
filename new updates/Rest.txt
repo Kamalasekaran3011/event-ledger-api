@@ -1,0 +1,171 @@
+Rest
+=====
+1) why Rest
+2) what makes the api as restful.
+3) different types of API ==> (private, public and partner API)
+4) managing the all three types of API==> (security, documentation, access request manangement, sla management)
+5) API value chain. why API...
+6) 6 Rest architectural constraints:  what makes the architecture resful..
+                1) client..server architecture, --> loosly coupling, separation of concern, independent evolving
+                2) uniform interface---> contract b/w client and server
+                            i) uri/url to identify the invidual resources,
+                           ii) representation of resources 
+                            iii) metadata( self destrictive message)
+                            iv) hypermedia
+                3) statelessness, 
+               4) caching (due to 3, chatting will happens frequently). we can go for application caching.) 
+                              expires, last-modified, ETag 
+               5) layering, (like security and load balancer)
+               6) code on demand.---> send code to the client .... HATEOS 
+7) RMM (Richardson Maturity Model---> Level 0 to 3)
+              level 0: RPC ---> POX (Plain Old XML)..
+              level 1: Resources + URI
+              level 2: http protocols (Get, post, delete, put)
+              level 3: hypermedia (ex: HATEOS)
+8) Designing the REST API:
+         1) API endpoint url: 
+                            define the root rul:  << http://domain/product/v1>>
+               root+action==>   https://domain/product/version/resource/{id}
+               root+action+filter===> https://domain/product/version/resource/{id}?name=xx&age=88
+               important to note: maximum nesting level of resources:: 3
+         2) resource by name: action should be verb, use noun for the resources, plural, resource association(relationships).
+                          use query parameter for filtering followed by the action<<verb>>..
+          3) Rest API COntract and Status code:
+                   contract should have--> i) Endpoint (query parameter)
+                                           ii) Request : http headers(such as accepts and customer header), request body, request schema
+					   iii) Response : status code, response body, response schema.
+          4) Http status code: 1xx (information), 2xx(success), 3xx(redirection), 4xx(client error), 5xx(server error)
+          5) design retrival API
+          6) design create, update , delete
+          7) data formats: use httpHeaders, queryparameter or resourcesuffix to define the mime type .. accept/application/json, accept/application/csv....
+
+          
+   9) Rest API error Handling patterns
+          1) option 1: api implementation may send the error information in http header.
+          2) option 2: error information onely in body. (least used approach)
+          3) option 3: HEADER+BODY  <<most preferable>> why??
+          4) dont use all http status code.. use specific or common code.. 200,201, 400, 404,401,403,415,429,500
+          5) Error Handling pattern: informative, simple, consistence, go with Application Status code.
+                            response envelope pattern-->().
+              example :
+                    {"errors":[
+                          {
+                             "code" : 6000, 
+                             "text": "vacation package not available",
+                             "hints": ["please use put for update instead of post"],
+                             "info":"<<error url>>",
+                          }
+                   ],
+                   payload{}
+		}
+   
+    
+          10) Rest API change handling and versioning.
+             why it needed:
+                     i) to avoid the breaking changes. (ex: change the http verb or methods, delete an operation)
+                    ii) support backward compatibility.
+                    iii) eliminate impact on app developer.                    
+                        best practices: avoid frequent change, focus on app developers.
+             version specification option:
+                    i) HTTP Header: use a custom header.  ex: x-myapi-version:1.2
+                    ii)query parameter                    ex: /posts?version=1.2
+                   iii)url path                           ex: /product/v2... <<most common>>
+            version format..
+                  i) Use date of release ... 2010-08-12
+                  ii) major.minor ............2.8
+                  iii) number  ...............v1
+             stratergy: Use new-available<<mark previous version as depricated<< other versions should retired.  at any point of time developer should have 2 version of API, based of change process (ex: 3 months)
+                  publish roll out plan in advance.
+                  manage the changelog to address the reasons.
+
+11) REST API Caching:
+                why?: performance, high throughput and scalability.
+                can apply cache in different touch point.. client side cache, gateway level cache, mid-tier cache(database)
+                for api consumer how close the caching is happening that brings the benifits.
+                what to cache: three factors to be consider 1) frequency of change 2) time sensitivity 3) security of the data.
+                what is cache directives?
+
+12) REST API Response data handling patterns::: <<TAKE notes from web>>
+13) pagination: common ways---> cursor based, link based, offset based.
+14) basic authentication of REST and its weakness.
+                       --- Uses the HTTP Header Authentication.
+                       --- Must be used with Https/TLS
+                       --- the basic authentication scheme requires the requester of the API to be pass the credential in every call.
+                       --- Basic Authentication sends the credentials in the Authorization header, typically encoded as Base64. This identifies the header used to provide authentication information in an HTTP request.
+
+15) Spring boot implementation of Basic authentication.
+                
+16) Securing API with token and JWT
+              -- Tokens? - Encoded string : Hashing or private key for encryption
+              -- Eliminates the need for session on API: HttpHeader, query parameter, Request body
+              -- Issuer can control the validity : Expiry, revocation.
+              -- JSON Web tokens : Header-->Payload(Registered/private/public claims)--->Signature.
+                                Header : type(Jwt) ,Hashing algorithm(HS256)
+                                payload : claims (registered, public, private)
+                                               registered claims: issuer, expiration
+                                               public claims: attributes such as name, email and phone number
+					       private claims: agreed upon the user.	
+                                signature : Hashed Header and payload.
+17) securing API with Key and secrets:
+            API Key identifies an API consumer: client Key, client ID
+            API Secrets used by consumer to prove its identity: password, digital signature.
+            we can send API Key + signature
+18) Key Secrets Design decision : Sending the API key & Secret/Signature. (Http Header, Query Parameters, Request body).
+                        (API key and secret management, Security scheme, API key/secret provisioning, Rate limiting & Analysis)--> API management platform
+19) OAuth Authorization and OAuth2.0: 
+                   --- Uses different types of tokens
+                   --- It uses 5 methods (grants) to acquire access tokens
+                   --- End user in control of their data(scope)
+                   --- Application/CLient needs a API Key & Secret.
+                   -- Authorization scope grant method (User, consumer(app or client) , provider(auth server or api)
+20) Authorization Grant scope flow:
+            1) Application send authorization request to the user.
+            2) User send any type of authorization grant. (grant type may be refresh token, Authorization Code, Device Code... etc)
+            3) Application send authorization grant to authorization server (AZ token as proof of authorization)
+            4) Authorization server send the access token to the application (Credential to accessing the protected resources).
+            5) Application uses the access token . sometime application uses long lived refresh token to not to repeting the flow.
+       OAuth tokens : AZ tokens : authorization token-proof of authentication, 
+                      Access tokens-Credentials for accessing the protected resources. Expiry set by issuer or API provider
+                      Refresh token: After the expiry of access token, refresh token will be helped for extending the access token.
+   different types of grant: authorization scope grant(all in 3), 
+                             client credentials grant (Uses secret keys- key exchange can happen in server side), 
+                             implicit grants(can fetch the user data by requesting access),
+                             refresh token grants.- access token can be refreshed.
+21) OAuth Design decision:
+        scope of the user data.
+        Types of OAuth grant to be supported: 
+        Implementing the OAuth.
+22) Common Functional attacks - SQL injection, Fuzzing, Cross site Forgery,session/token hijacking, 
+23) Design development and management : contract first approach, collabrative process.
+24) swagger specificaiton: used yml.
+                             can use yml editor. --> editor.swagger.io
+                             uses ymal and json ---> yml is superset of json
+	--structure of document:
+	      1) Meta data(info(version, title, description)), root document: URL endpoints,  produce, consumes, tag: external links,.
+              2) Definitions: definitions:$ref, parameter, security defintions
+	      3) Specifiction: operations, responses.
+25) API management scope: lifecycle, productivity, security, traffic, productize, monetirazation.
+              1) API Lifecycle: develop->test->publish->depreciated->retired.
+              2) standard platform like IBM API connect.
+              3) Developer portal: API Documentation, self serve provisioning and support
+	      4) Dev guidence, Frameworks and best practices.
+26) API developer portal: it has API Documenation, 
+27) API security management: 
+                      1) managing Key secret/OAuth
+28) API traffic management: 1) response time consistency. 2) SLA: sla{number of calls: 10000calls/day, concurrency: 5 calls/second, responsetime: under 1 sec} 3) protecting the background.
+                        traffic management: Quota, rate limiting.
+29) API analytics: 
+         service improvement, catch errors, understand threats/attacks.
+         Metrics: Performance:- Response time, throughput, API Errors, backend errors, policy errors and Peaks/Valleys, visibility.
+30) API product API monetarization:Business case--> Research--> Create--> Marketing--> monetization. Launch post product.
+=============================================================================================================================================
+	
+
+ 
+
+       
+=======================================================================================================================================================
+
+1500 1100 800 500  
+                     
+
